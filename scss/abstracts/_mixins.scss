@@ -1,0 +1,79 @@
+//Центрирование по всем осям внутри блока
+
+@mixin flex ($justify-content, $align-items:$justify-content, $gap:0) {
+    display: flex;
+    @content;
+    justify-content: $justify-content;
+    align-items: $align-items;
+    gap: $gap;
+}
+
+//Возможность навесить прослушку наводки из любого файла структуры
+@mixin hover {
+    &:hover {
+        @content;
+    }
+}
+
+
+//Псевдо-элемент - Before
+@mixin pseudo-b ($top:auto, $right:auto, $bottom:auto, $left:auto, $z-index:1) {
+    position: relative;
+    &::before {
+        content:'';
+        position: absolute;
+        top: $top;
+        right: $right;
+        bottom: $bottom;
+        left: $left;
+        z-index: $z-index;
+        @content;
+    }
+}
+//Псевдо-элемент - After
+@mixin pseudo-a ($top:auto, $right:auto, $bottom:auto, $left:auto, $z-index:1) {
+    position: relative;
+    &::after {
+        content:'';
+        position: absolute;
+        top: $top;
+        right: $right;
+        bottom: $bottom;
+        left: $left;
+        z-index: $z-index;
+        @content;
+    }
+}
+// Grid- сетка
+@mixin grid($columns-number:2,$columns-width:1fr,$rows-auto-height:auto, $gap:0) {
+    display: grid;
+    grid-template-columns: repeat($columns-number,$columns-width);
+    grid-auto-rows: $rows-auto-height;
+    gap: $gap;
+    @content;
+}
+
+// Для обсолютного центрирования внутри элемента по всем осям
+@mixin absolute-center ($top:50%,$left:50%, $z-index:1) {
+    position: absolute;
+    top: $top;
+    left:$left;
+    transform: translateX(-50%);
+    z-index: $z-index;
+}
+
+//Для обсолютного фона по верх слоя  элемента 
+@mixin absolute-full-bg($z-index:10){
+    position: absolute;
+    // top: 0;
+    // left: 0;
+    // right: 0;
+    // bottom: 0;
+    inset:0; 
+    z-index: $z-index;
+    @content;
+}
+
+
+
+
