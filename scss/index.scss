@@ -1,0 +1,11 @@
+// подключение экспортированных стилей вариант1
+// 'scss/abstracts';
+// 'scss/vendors';
+// 'scss/base';
+// 'scss/layout';
+// 'scss/components';
+// 'scss/pages';
+
+
+// Вариант 2 (рекомендованный)
+@use 'all';
