@@ -109,4 +109,19 @@ input, select {
   vertical-align: middle;
 }
 
+body {
+  padding: 50px;
+}
+
+div.bg-images {
+  max-width: 1200px;
+  background: url("../../images/background.jpeg") no-repeat left center/50px 50px, url("../../images/background-repeat.jpeg");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  min-height: 700px;
+  box-shadow: 0 0 10px black;
+  border-radius: 30px;
+}
+
 /*# sourceMappingURL=index.css.map */
